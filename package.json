@@ -39,12 +39,12 @@
     "@types/superagent": "^8.1.10",
     "@types/yazl": "^2.4.2",
     "mocha": "^11.7.6",
-    "shx": "^0.3.4",
+    "shx": "^0.4.0",
     "superagent-mock": "^4.0.0",
     "typescript": "^5.1.6"
   },
   "overrides": {
-    "serialize-javascript": "7.0.7",
+    "serialize-javascript": "^7.1.4",
     "diff": "9.0.0"
   }
 }
