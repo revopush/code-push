@@ -12,8 +12,8 @@
     "prebuild:release": "npm run clean",
     "build:release": "tsc -p ./tsconfig-release.json && npm run check:release && npm run content",
     "check:release": "npx ts-node .github/scripts/check-for-declaration.ts",
-    "test": "npm run build && mocha --recursive bin/test",
-    "test:debugger": "mocha --recursive --inspect-brk=0.0.0.0 bin/test",
+    "test": "vitest run --dir src/test",
+    "test:debugger": "vitest run --dir src/test --inspect-brk=0.0.0.0 --no-file-parallelism",
     "content": "shx cp {README.md,package.json,.npmignore} bin"
   },
   "repository": {
@@ -33,22 +33,17 @@
     "yazl": "^2.5.1"
   },
   "devDependencies": {
-    "@types/mocha": "^10.0.10",
-    "@types/node": "^14.0.27",
+    "@types/node": "^20.19.43",
     "@types/slash": "^3.0.0",
     "@types/superagent": "^8.1.10",
     "@types/yazl": "^2.4.2",
-    "mocha": "^12.0.3",
     "shx": "^0.4.0",
     "superagent-mock": "^4.0.0",
-    "typescript": "^5.1.6"
+    "typescript": "^5.1.6",
+    "vitest": "^4.1.12"
   },
   "overrides": {
     "serialize-javascript": "^7.1.4",
-    "diff": "9.0.0",
-    "mocha": {
-      "glob": "^15.0.12",
-      "minimatch": "^11.0.23"
-    }
+    "diff": "9.0.0"
   }
 }
