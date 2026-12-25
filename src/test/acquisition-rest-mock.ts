@@ -22,7 +22,13 @@ var reportStatusDeployUrl = serverUrl + publicPrefixUrl + "/report_status/deploy
 var reportStatusDownloadUrl = serverUrl + publicPrefixUrl + "/report_status/download";
 var updateCheckUrl = serverUrl + publicPrefixUrl + "/update_check?";
 
-export function updateMockUrl() {
+// Tests change the mock server through these: an ES module's exports cannot be assigned from outside.
+export function setLatestPackage(updateInfo: types.UpdateCheckResponse): void {
+    latestPackage = updateInfo;
+}
+
+export function setServerUrl(url: string): void {
+    serverUrl = url;
     reportStatusDeployUrl = serverUrl + publicPrefixUrl + "/report_status/deploy";
     reportStatusDownloadUrl = serverUrl + publicPrefixUrl + "/report_status/download";
     updateCheckUrl = serverUrl + publicPrefixUrl + "/update_check?";

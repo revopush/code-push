@@ -1,11 +1,12 @@
 import assert from "assert";
+import { describe, it } from "vitest";
 import * as http from "http";
 import { AddressInfo } from "net";
 import { HttpProxyAgent } from "http-proxy-agent";
 import { HttpsProxyAgent } from "https-proxy-agent";
 import { SocksProxyAgent } from "socks-proxy-agent";
 
-import RequestManager = require("../utils/request-manager");
+import RequestManager from "../utils/request-manager";
 
 function proxyAgentFor(proxy: string, targetUrl: string): any {
     return (<any>new RequestManager("dummyAccessKey", null, "http://localhost", proxy)).getProxyAgent(targetUrl);
